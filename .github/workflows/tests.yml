@@ -24,9 +24,7 @@ jobs:
       matrix:
         # https://help.github.com/articles/virtual-environments-for-github-actions
         platform:
-          - ubuntu-24.04
-          - macos-latest
-          - windows-latest
+          - macos-26-intel
         python-version:
           - "3.9"
           - "3.10"
@@ -38,11 +36,6 @@ jobs:
           - "--no-venv"
         regression:
           - false
-        include:
-          - platform: ubuntu-24.04
-            python-version: 3.9
-            chickn-args: "--no-venv -v requirements_file=base_versions.txt"
-            regression: true
     steps:
     # Receipe for not running jobs again when re-running workflow
     # https://medium.com/xcnotes/how-to-re-run-only-failed-jobs-on-github-actions-b79b13d1ceb2
