@@ -20,10 +20,11 @@ jobs:
       CACHE_INVALIDATE: "v4"
       CACHE_KEY: ${{ github.run_id }}-${{ github.job }}-${{ matrix.python-version }}-${{ matrix.platform }}-${{ matrix.regression }}
     strategy:
+      fail-fast: false
       matrix:
         # https://help.github.com/articles/virtual-environments-for-github-actions
         platform:
-          - ubuntu-latest
+          - ubuntu-24.04
           - macos-latest
           - windows-latest
         python-version:
@@ -38,7 +39,7 @@ jobs:
         regression:
           - false
         include:
-          - platform: ubuntu-latest
+          - platform: ubuntu-24.04
             python-version: 3.9
             chickn-args: "--no-venv -v requirements_file=base_versions.txt"
             regression: true
